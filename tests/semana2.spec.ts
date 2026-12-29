@@ -53,47 +53,15 @@ test.describe('Adicionar produto ao carrinho', () => {
         await login(page, 'standard_user');
     });
 
-    // Validação da adição dos produtos ao carrinho
-    test('Adição produto Sauce Labs Backpack', async({page}) => {
-        await page
-            .getByTestId('add-to-cart-sauce-labs-backpack')
-            .click();
-        await expect(page.getByTestId('remove-sauce-labs-backpack')).toHaveText('Remove');
-        await expect(page.getByTestId('shopping-cart-badge')).toHaveText('1');
-    });
-    test('Adição produto Sauce Labs Bike Light', async({page}) => {
-        await page
-            .getByTestId('add-to-cart-sauce-labs-bike-light')
-            .click();
-        await expect(page.getByTestId('remove-sauce-labs-bike-light')).toHaveText('Remove');
-        await expect(page.getByTestId('shopping-cart-badge')).toHaveText('1');
-    });
-    test('Adição produto Sauce Labs Bolt T-Shirt', async({page}) => {
-        await page
-            .getByTestId('add-to-cart-sauce-labs-bolt-t-shirt')
-            .click();
-        await expect(page.getByTestId('remove-sauce-labs-bolt-t-shirt')).toHaveText('Remove');
-        await expect(page.getByTestId('shopping-cart-badge')).toHaveText('1');
-    });
-    test('Adição produto Sauce Labs Fleece Jacket', async({page}) => {
-        await page
-            .getByTestId('add-to-cart-sauce-labs-fleece-jacket')
-            .click();
-        await expect(page.getByTestId('remove-sauce-labs-fleece-jacket')).toHaveText('Remove');
-        await expect(page.getByTestId('shopping-cart-badge')).toHaveText('1');
-    }); 
-    test('Adição produto Sauce Labs Onesie', async({page}) => {
-        await page
-            .getByTestId('add-to-cart-sauce-labs-onesie')
-            .click();
-        await expect(page.getByTestId('remove-sauce-labs-onesie')).toHaveText('Remove');
-        await expect(page.getByTestId('shopping-cart-badge')).toHaveText('1');
-    });
-    test('Adição produto Test.allTheThings() T-Shirt (Red)', async({page}) => {
-        await page
-            .getByTestId('add-to-cart-test.allthethings()-t-shirt-(red)')
-            .click();
-        await expect(page.getByTestId('remove-test.allthethings()-t-shirt-(red)')).toHaveText('Remove');
-        await expect(page.getByTestId('shopping-cart-badge')).toHaveText('1');
-    });
+    for (const produto of produtos) {
+        test(`exibe o produto ${produto}`, async ({ page }) => {
+            await expect(page.getByText(produto, { exact: true })).toBeVisible();
+        });
+        test(`adiciona ${produto} ao carrinho`, async ({ page }) => {
+            const card = page.getByTestId('inventory-item').filter({ hasText: produto });
+            await card.getByRole('button', { name: 'Add to cart' }).click();
+            await expect(card.getByRole('button', { name: 'Remove' })).toBeVisible();
+            await expect(page.getByTestId('shopping-cart-badge')).toHaveText('1');
+        });
+    }
 });
