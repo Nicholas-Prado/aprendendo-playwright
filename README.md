@@ -4,7 +4,7 @@
 
 Repositório onde registro meu aprendizado de **Playwright com TypeScript**, como parte da minha evolução na área de QA. Estudei com um plano de 8 semanas, montado com o apoio de uma IA (Claude), praticando e tirando dúvidas ao longo do caminho.
 
-**Fase atual:** Semana 1, Fundamentos.
+**Fase atual:** Semana 1 concluída. Próxima: Semana 2, Localizadores.
 
 ## 🛠️ Tecnologias
 
@@ -36,10 +36,15 @@ npx playwright test
 
 Aplicação de prática: [playwright.dev](https://playwright.dev)
 
-| Cenário               | O que valida                                     |
-| --------------------- | ------------------------------------------------ |
+| Cenário | O que valida |
+| --- | --- |
+| Título da aba | O title contém "Playwright" |
 | Texto da tela inicial | O título principal (`h1`) exibe o texto esperado |
-| Navegação até MCP     | "Get started" → menu "MCP" leva à URL correta    |
+| Botão Get Started | O link está visível na página inicial |
+| Link do Get Started | O clique leva a `/docs/intro` |
+| Título da página Installation | O `h1` exibe "Installation" |
+| Navegação até MCP | "Get Started" → menu "MCP" leva à URL correta |
+| Submenu Locators | "Get Started" → menu lateral "Locators" leva à URL correta |
 
 ## 📚 O que aprendi
 
@@ -103,7 +108,7 @@ await page
 
 ## 🗺️ Roadmap
 
-- [X] Semana 1: Fundamentos (em andamento)
+- [x] Semana 1: Fundamentos
 - [ ] Semana 2: Localizadores
 - [ ] Semana 3: Interações e esperas
 - [ ] Semana 4: Page Object Model e fixtures
