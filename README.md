@@ -1,10 +1,10 @@
 # 🎭 Aprendendo Playwright: minha jornada em automação de testes
 
-![Playwright Tests](https://github.com/SEU-USUARIO/meu-curso-playwright/actions/workflows/playwright.yml/badge.svg)
+![Playwright Tests](https://github.com/Nicholas-Prado/aprendendo-playwright/actions/workflows/playwright.yml/badge.svg)
 
 Repositório onde registro meu aprendizado de **Playwright com TypeScript**, como parte da minha evolução na área de QA. Estudei com um plano de 8 semanas, montado com o apoio de uma IA (Claude), praticando e tirando dúvidas ao longo do caminho.
 
-**Fase atual:** Semana 1 concluída. Próxima: Semana 2, Localizadores.
+**Fase atual:** Semanas 1 e 2 concluídas. Próxima: Semana 3, Interações e esperas.
 
 ## 🛠️ Tecnologias
 
@@ -17,7 +17,7 @@ Repositório onde registro meu aprendizado de **Playwright com TypeScript**, com
 ## 🚀 Como executar
 
 ```bash
-git clone https://github.com/Nicholas-Prado/aprendendo-playwright
+git clone https://github.com/Nicholas-Prado/aprendendo-playwright.git
 cd aprendendo-playwright
 npm install
 npx playwright install
@@ -27,6 +27,7 @@ npx playwright test
 | Comando                                  | O que faz                         |
 | ---------------------------------------- | --------------------------------- |
 | `npx playwright test semana1`            | Roda apenas os testes da semana 1 |
+| `npx playwright test semana2`            | Roda apenas os testes da semana 2 |
 | `npx playwright test --project=chromium` | Roda apenas no Chromium           |
 | `npx playwright test --headed`           | Mostra o navegador                |
 | `npx playwright test --ui`               | Abre o modo visual                |
@@ -34,7 +35,7 @@ npx playwright test
 
 ## 🧪 O que estou testando
 
-Aplicação de prática: [playwright.dev](https://playwright.dev)
+### Semana 1: [playwright.dev](https://playwright.dev)
 
 | Cenário | O que valida |
 | --- | --- |
@@ -45,6 +46,15 @@ Aplicação de prática: [playwright.dev](https://playwright.dev)
 | Título da página Installation | O `h1` exibe "Installation" |
 | Navegação até MCP | "Get Started" → menu "MCP" leva à URL correta |
 | Submenu Locators | "Get Started" → menu lateral "Locators" leva à URL correta |
+
+### Semana 2: [SauceDemo](https://www.saucedemo.com)
+
+| Cenário | O que valida |
+| --- | --- |
+| Login válido | Redireciona para o inventário e exibe "Products" |
+| Usuário bloqueado | Exibe a mensagem de erro e permanece na tela de login |
+| Exibição dos produtos (6 testes) | Cada produto aparece no inventário |
+| Adição ao carrinho (6 testes) | O botão muda para "Remove" e o contador mostra 1 |
 
 ## 📚 O que aprendi
 
@@ -70,6 +80,16 @@ test('texto tela inicial', async ({ page }) => {
 - O nome acessível (como o `aria-label="Main"` do menu) ajuda a limitar a busca.
 - `exact: true` evita correspondências parciais.
 - Guardar um locator em variável é útil quando ele é reutilizado.
+- `getByPlaceholder` encontra campos pelo texto de exemplo, como "Username".
+- `getByText` encontra elementos pelo texto visível.
+- `getByTestId` usa atributos criados para testes (no SauceDemo, `data-test`, configurado em `testIdAttribute`).
+- `filter({ hasText })` escolhe, entre vários elementos, o que contém determinado texto. Ele compara o texto visível, não atributos como `data-test`.
+
+```typescript
+const card = page.getByTestId('inventory-item').filter({ hasText: produto });
+
+await card.getByRole('button', { name: 'Add to cart' }).click();
+```
 
 ```typescript
 await page
@@ -99,6 +119,8 @@ await page
 - `test.describe` agrupa testes e `test.beforeEach` evita repetir a preparação.
 - Os navegadores são definidos em `projects`, no `playwright.config.ts`.
 - Cada teste roda isolado, e os `workers` controlam o paralelismo.
+- Uma função `login()` evita repetir os mesmos passos.
+- Um laço `for` gera um teste para cada produto. Os nomes precisam ser únicos, por isso usam crase: `` `exibe o produto ${produto}` ``.
 
 ## 💡 Dúvidas que viraram aprendizado
 
@@ -109,7 +131,7 @@ await page
 ## 🗺️ Roadmap
 
 - [x] Semana 1: Fundamentos
-- [ ] Semana 2: Localizadores
+- [x] Semana 2: Localizadores
 - [ ] Semana 3: Interações e esperas
 - [ ] Semana 4: Page Object Model e fixtures
 - [ ] Semana 5: Dados, mocks e testes de API
