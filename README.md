@@ -4,7 +4,7 @@
 
 Repositório onde registro meu aprendizado de **Playwright com TypeScript**, como parte da minha evolução na área de QA. Estudei com um plano de 8 semanas, montado com o apoio de uma IA (Claude), praticando e tirando dúvidas ao longo do caminho.
 
-**Fase atual:** Semanas 1 e 2 concluídas. Próxima: Semana 3, Interações e esperas.
+**Fase atual:** Semanas 1, 2 e 3 concluídas. Próxima: Semana 4, Page Object Model e fixtures.
 
 ## 🛠️ Tecnologias
 
@@ -28,6 +28,7 @@ npx playwright test
 | ---------------------------------------- | --------------------------------- |
 | `npx playwright test semana1`            | Roda apenas os testes da semana 1 |
 | `npx playwright test semana2`            | Roda apenas os testes da semana 2 |
+| `npx playwright test semana3`            | Roda apenas os testes da semana 3 |
 | `npx playwright test --project=chromium` | Roda apenas no Chromium           |
 | `npx playwright test --headed`           | Mostra o navegador                |
 | `npx playwright test --ui`               | Abre o modo visual                |
@@ -55,6 +56,28 @@ npx playwright test
 | Usuário bloqueado | Exibe a mensagem de erro e permanece na tela de login |
 | Exibição dos produtos (6 testes) | Cada produto aparece no inventário |
 | Adição ao carrinho (6 testes) | O botão muda para "Remove" e o contador mostra 1 |
+
+### Semana 3: fluxo de compra no [SauceDemo](https://www.saucedemo.com)
+
+| Cenário | O que valida |
+| --- | --- |
+| Adição ao carrinho | O contador mostra 1 |
+| Preenchimento do checkout | Os dados levam ao resumo da compra |
+| Finalização da compra | O produto do resumo é o escolhido e a confirmação aparece |
+| CEP vazio | A mensagem de erro é exibida |
+| Ordenação por preço | Cada preço é menor ou igual ao próximo |
+
+### Semana 3: elementos dinâmicos no [The Internet](https://the-internet.herokuapp.com)
+
+| Cenário | O que valida |
+| --- | --- |
+| Checkboxes | Marcar e desmarcar |
+| File Upload | A confirmação e o nome do arquivo enviado |
+| Drag and Drop | As colunas trocam de conteúdo (pendente no WebKit) |
+| Alert | A mensagem após aceitar o alerta |
+| Confirm | Os resultados de OK e de Cancelar |
+| Prompt | O texto digitado aparece no resultado |
+| Dynamic Loading | "Hello World!" fica visível após o carregamento |
 
 ## 📚 O que aprendi
 
@@ -98,6 +121,15 @@ await page
   .click();
 ```
 
+### Interações e esperas
+
+- `check`, `uncheck`, `selectOption`, `setInputFiles` e `dragTo` simulam as ações do usuário.
+- **Auto-waiting:** antes de agir, o Playwright espera o elemento estar pronto, e as asserções em elementos tentam de novo até o tempo limite.
+- `waitForTimeout` deve ser evitado: uma pausa fixa deixa o teste lento ou instável.
+- `page.on('dialog')` precisa ser registrado antes do clique que abre o alerta.
+- **Falso positivo:** `toHaveText` pode passar em um elemento oculto. Para saber se ele apareceu, use `toBeVisible`.
+- No Drag and Drop, a coluna B ficou vazia no WebKit. O cenário está marcado com `test.fixme` nesse navegador.
+
 ### Asserções
 
 | Asserção        | Verifica              |
@@ -132,7 +164,7 @@ await page
 
 - [x] Semana 1: Fundamentos
 - [x] Semana 2: Localizadores
-- [ ] Semana 3: Interações e esperas
+- [x] Semana 3: Interações e esperas
 - [ ] Semana 4: Page Object Model e fixtures
 - [ ] Semana 5: Dados, mocks e testes de API
 - [ ] Semana 6: Testes visuais, acessibilidade e multi-navegador
